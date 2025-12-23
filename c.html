@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grover 演算法幾何演進</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+    <div class="container">
+        <div class="top-nav">
+            <a href="index.html" target="_blank" class="nav-link">簡單展示</a>
+            <a href="c.html" target="_blank" class="nav-link">詳細圈數</a>
+        </div>
+        <h1>Grover 演算法幾何展示</h1>
+
+        <div class="input-section">
+            <div class="input-group">
+                <label for="N">總狀態數 N:</label>
+                <input type="number" id="N" value="4" min="1">
+            </div>
+            <div class="input-group">
+                <label for="M">解的數量 M:</label>
+                <input type="number" id="M" value="1" min="1">
+            </div>
+            <div class="input-group">
+                <label for="Op">機率閾值 Op:</label>
+                <input type="number" id="Op" placeholder="1.0" step="0.01" min="0" max="1">
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="initButton" onclick="init()">重設</button>
+            <button id="nextButton" onclick="nextStep()">下一步</button>
+            <button id="autoButton" onclick="autoPlay()">自動播放</button>
+            <button id="pauseButton" onclick="pausePlay()">暫停</button>
+            <!-- <button id="resetButton" onclick="resetForm()">重設</button> -->
+        </div>
+
+        <hr>
+
+        <div class="main-content">
+            <div class="visualization-area">
+                <h2>狀態向量旋轉</h2>
+                <div class="canvas-container">
+                    <canvas id="groverCanvas" width="600" height="600"></canvas>
+                </div>
+                <div id="status" class="result-box" style="margin-top: 15px; background-color: #e9ecef; color: #333;">準備就緒</div>
+            </div>
+
+            <div class="data-area">
+                <h2>迭代紀錄表</h2>
+                <div class="table-container">
+                    <table id="iterationTable">
+                        <thead>
+                            <tr>
+                                <th>t (次)</th>
+                                <th>目前角度 (θ)</th>
+                                <th>觀測機率 (p)</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                <h2>最高機率結果</h2>
+                <div id="bestResult" class="result-box" style="background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb;">
+                    <p>請輸入 N, M 並點擊初始化執行。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script3.js"></script>
+</body>
+</html>
